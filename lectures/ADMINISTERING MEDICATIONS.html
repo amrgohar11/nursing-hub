@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>محاضرة إعطاء الأدوية كاملة | Administering Medications</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Inter:wght@400;500;600;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Cairo', 'Inter', sans-serif;
+      background: #0b0e14;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(212, 175, 55, 0.06) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.04) 0%, transparent 50%);
+      color: #e8e6e3;
+      line-height: 1.7;
+      padding: 1.5rem 1rem;
+    }
+
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    /* ====== الترويسة ====== */
+    .main-header {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      background: linear-gradient(145deg, #12161f, #0d1117);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 20px;
+      box-shadow: 0 0 60px rgba(212, 175, 55, 0.05);
+      overflow: hidden;
+    }
+    .main-header::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, transparent, #d4af37, #f5e6a3, #d4af37, transparent);
+    }
+    .main-header h1 {
+      font-size: 2.2rem; font-weight: 900;
+      background: linear-gradient(135deg, #d4af37, #f5e6a3, #d4af37);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; margin-bottom: 0.4rem;
+    }
+    .main-header .subtitle {
+      font-size: 0.95rem; color: #8a8a8a; letter-spacing: 2px;
+    }
+
+    /* ====== الفهرس ====== */
+    .toc {
+      display: flex; flex-wrap: wrap; gap: 0.4rem;
+      margin-bottom: 1.5rem; justify-content: center;
+    }
+    .toc a {
+      color: #d4af37; text-decoration: none; font-size: 0.8rem;
+      padding: 0.35rem 0.8rem; border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 20px; transition: all 0.2s ease;
+      background: rgba(212, 175, 55, 0.04);
+    }
+    .toc a:hover { background: rgba(212, 175, 55, 0.15); }
+
+    /* ====== الأقسام ====== */
+    .section {
+      background: linear-gradient(145deg, #12161f, #0e131a);
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+    }
+    .section h2 {
+      font-size: 1.4rem; font-weight: 700; color: #d4af37;
+      margin-bottom: 1rem; padding-bottom: 0.6rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+      display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+    }
+    .section h2 .en {
+      font-size: 0.9rem; font-weight: 500; color: #8a8a8a;
+      font-family: 'Inter', sans-serif; direction: ltr;
+    }
+    .section h3 {
+      font-size: 1.1rem; font-weight: 600; color: #f5e6a3;
+      margin: 1.2rem 0 0.6rem;
+      display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;
+    }
+    .section h3 .en {
+      font-size: 0.85rem; font-weight: 400; color: #8a8a8a;
+      font-family: 'Inter', sans-serif; direction: ltr;
+    }
+
+    /* ====== النص المختلط ====== */
+    .bilingual {
+      display: flex; flex-direction: column; gap: 0.2rem; margin-bottom: 0.5rem;
+    }
+    .bilingual .ar { color: #e8e6e3; font-size: 0.95rem; }
+    .bilingual .en {
+      color: #9a9a9a; font-size: 0.88rem;
+      font-family: 'Inter', sans-serif; direction: ltr; text-align: left;
+      padding-right: 0.5rem; border-right: 2px solid rgba(212, 175, 55, 0.25);
+      padding-left: 0.7rem;
+    }
+
+    /* ====== القوائم ====== */
+    ul, ol { list-style: none; padding: 0; margin-bottom: 1rem; }
+    ul li, ol li {
+      position: relative; padding-right: 1.3rem; margin-bottom: 0.45rem;
+      font-size: 0.95rem;
+    }
+    [dir="rtl"] ul li::before {
+      content: '◆'; position: absolute; right: 0; top: 0.1rem;
+      color: #d4af37; font-size: 0.55rem;
+    }
+    [dir="rtl"] ol li { counter-increment: item; }
+    [dir="rtl"] ol li::before {
+      content: counter(item) '. '; position: absolute; right: 0; top: 0;
+      color: #d4af37; font-weight: bold; font-size: 0.9rem;
+    }
+
+    /* ====== الجداول ====== */
+    .table-wrap {
+      overflow-x: auto; margin: 0.8rem 0; border-radius: 10px;
+      border: 1px solid rgba(212, 175, 55, 0.15);
+    }
+    table {
+      width: 100%; border-collapse: collapse; font-size: 0.9rem;
+      background: #0e131a;
+    }
+    thead { background: linear-gradient(135deg, #1a1f2b, #12161f); }
+    thead th {
+      color: #d4af37; font-weight: 700; padding: 0.6rem 0.8rem;
+      text-align: right; border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+    }
+    tbody td {
+      padding: 0.55rem 0.8rem; border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      vertical-align: top;
+    }
+
+    /* ====== الصناديق ====== */
+    .highlight-box {
+      background: linear-gradient(145deg, rgba(212, 175, 55, 0.06), rgba(212, 175, 55, 0.02));
+      border-right: 3px solid #d4af37;
+      border-radius: 8px; padding: 0.8rem 1rem; margin: 0.8rem 0;
+    }
+    .highlight-box .label { font-weight: 700; color: #d4af37; margin-bottom: 0.25rem; }
+    
+    .warn-box {
+      background: linear-gradient(145deg, rgba(220, 80, 80, 0.06), rgba(220, 80, 80, 0.02));
+      border-right: 3px solid #e88;
+      border-radius: 8px; padding: 0.8rem 1rem; margin: 0.8rem 0;
+    }
+    .warn-box .label { font-weight: 700; color: #e88; margin-bottom: 0.25rem; }
+
+    .success-box {
+      background: linear-gradient(145deg, rgba(80, 200, 120, 0.06), rgba(80, 200, 120, 0.02));
+      border-right: 3px solid #6d8;
+      border-radius: 8px; padding: 0.8rem 1rem; margin: 0.8rem 0;
+    }
+    .success-box .label { font-weight: 700; color: #6d8; margin-bottom: 0.25rem; }
+    .success-box .ar { color: #a7f3d0; font-weight: 600; }
+    .success-box .en { color: #6ee7b7; font-size: 0.85rem; }
+
+    /* ====== بطاقات التأثيرات ====== */
+    .effect-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem; margin: 1rem 0;
+    }
+    .effect-card {
+      background: linear-gradient(145deg, #161b26, #111620);
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      border-radius: 12px; padding: 1.2rem;
+    }
+    .effect-card .effect-title {
+      font-weight: 700; color: #d4af37; font-size: 1.1rem; margin-bottom: 0.5rem;
+      border-bottom: 1px dashed rgba(212, 175, 55, 0.3); padding-bottom: 0.3rem;
+    }
+
+    /* ====== شريط التمرير ====== */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0b0e14; }
+    ::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- ====== الترويسة ====== -->
+    <header class="main-header">
+      <h1>💊 محاضرة إعطاء الأدوية كاملة</h1>
+      <p class="subtitle">ADMINISTERING MEDICATIONS — COMPLETE LECTURE</p>
+    </header>
+
+    <!-- ====== الفهرس ====== -->
+    <nav class="toc">
+      <a href="#c1">١. التعريف والأغراض</a>
+      <a href="#c2">٢. العوامل المؤثرة</a>
+      <a href="#c3">٣. تأثيرات الأدوية (١-٤)</a>
+      <a href="#c4">٤. تأثيرات الأدوية (٥-٩)</a>
+      <a href="#c5">٥. دور الممرض والأوامر</a>
+      <a href="#c6">٦. الحقوق الـ ١٢</a>
+      <a href="#c7">٧. الملصقات والتحضير والقياس</a>
+      <a href="#c8">٨. الإعطاء والتسجيل والتخزين</a>
+      <a href="#c9">٩. طرق الإعطاء</a>
+      <a href="#c10">١٠. تفاصيل الأدوية الفموية</a>
+    </nav>
+
+    <!-- ═══════════════ ١. التعريف والأغراض ═══════════════ -->
+    <section class="section" id="c1">
+      <h2><span>١. تعريف وأغراض الأدوية</span><span class="en">Definition &amp; Purposes</span></h2>
+
+      <div class="highlight-box">
+        <div class="label">📌 التعريف</div>
+        <div class="bilingual">
+          <div class="ar">الدواء هو مادة أو منتج يُستخدم للوقاية من الأمراض والحالات الصحية، أو تشخيصها، أو علاجها، أو السيطرة عليها.</div>
+          <div class="en">Medication is a substance or product used to prevent, diagnose, treat, or manage diseases and health conditions.</div>
+        </div>
+      </div>
+
+      <h3>أغراض الأدوية <span class="en">Purposes of Medications</span></h3>
+      <div class="bilingual">
+        <div class="ar"><strong>١. الوقاية (Prevent):</strong> اللقاحات تُستخدم لمنع الأمراض المعدية.</div>
+        <div class="en"><strong>1. Prevent:</strong> Vaccines are used to prevent infectious diseases.</div>
+      </div>
+      <div class="bilingual">
+        <div class="ar"><strong>٢. التشخيص (Diagnostic):</strong> تُعطى بعض المواد للمساعدة في التشخيص، مثل الباريوم المستخدم في فحوصات الأشعة السينية.</div>
+        <div class="en"><strong>2. Diagnostic:</strong> Some substances help diagnose diseases, such as barium used in X-ray examinations.</div>
+      </div>
+      <div class="bilingual">
+        <div class="ar"><strong>٣. العلاج (Treatment):</strong> لتخفيف الأعراض (المسكنات)، استعادة الوظائف (الديجوكسين للقلب)، أو تعويض النقص (الأنسولين للسكري، والثيروكسين للغدة الدرقية).</div>
+        <div class="en"><strong>3. Treatment:</strong> To relieve symptoms (analgesics), restore functions (digoxin for heart), or replace deficient substances (insulin for diabetes, thyroxine for thyroid).</div>
+      </div>
+      <div class="bilingual">
+        <div class="ar"><strong>٤. علاج العدوى (Infections):</strong> المضادات الحيوية للبكتيريا، ومضادات الفيروسات للفيروسات.</div>
+        <div class="en"><strong>4. Infections:</strong> Antibiotics for bacterial infections, antivirals for viral infections.</div>
+      </div>
+
+      <div class="success-box">
+        <div class="label">💡 شرح مبسط</div>
+        <div class="ar">الدواء ليه 4 أغراض: تطعيمات (وقاية)، شرب باريوم للأشعة (تشخيص)، تسكين وتنظيم وتعويض زي الأنسولين (علاج)، ومضاد حيوي للبكتيريا (مكافحة عدوى).</div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ ٢. العوامل المؤثرة ═══════════════ -->
+    <section class="section" id="c2">
+      <h2><span>٢. العوامل المؤثرة على الجرعة والفعالية</span><span class="en">Factors Affecting Action &amp; Dose</span></h2>
+
+      <ul>
+        <li>
+          <div class="bilingual">
+            <div class="ar"><strong>العمر (Age):</strong> الأطفال يحتاجون جرعات أقل. تُحدد الجرعة حسب العمر، الوزن، الحالة السريرية.</div>
+            <div class="en"><strong>Age:</strong> Children need lower doses. Determined by age, weight, clinical condition.</div>
+          </div>
+        </li>
+        <li>
+          <div class="bilingual">
+            <div class="ar"><strong>الوزن (Weight):</strong> تُحسب جرعة بعض الأدوية وفقاً لوزن الجسم، خاصة عند الأطفال.</div>
+            <div class="en"><strong>Weight:</strong> Dose calculated by body weight, especially in children.</div>
+          </div>
+        </li>
+        <li>
+          <div class="bilingual">
+            <div class="ar"><strong>الحالة البدنية (Physical Condition):</strong> الحالة الصحية وشدة الأعراض تؤثر على مفعول الدواء.</div>
+            <div class="en"><strong>Physical Condition:</strong> Health status and severity of symptoms affect action.</div>
+          </div>
+        </li>
+        <li>
+          <div class="bilingual">
+            <div class="ar"><strong>طريق الإعطاء (Route):</strong> الوريد (IV) مفعوله أسرع من العضل (IM)، تحت الجلد (SC)، والفم (Oral).</div>
+            <div class="en"><strong>Route:</strong> IV produces faster onset than IM, SC, and oral.</div>
+          </div>
+        </li>
+        <li>
+          <div class="bilingual">
+            <div class="ar"><strong>إخراج الدواء (Excretion):</strong> التخلص منه عن طريق البول، الصفراء، العرق، اللعاب، الدموع، لبن الأم، البراز. الكلى والكبد أهم الأعضاء.</div>
+            <div class="en"><strong>Excretion:</strong> Removed via urine, bile, sweat, saliva, tears, milk, stool. Kidneys and liver are vital.</div>
+          </div>
+        </li>
+      </ul>
+
+      <div class="warn-box">
+        <div class="label">⚠️ التأثير التراكمي (Cumulative Effect)</div>
+        <div class="bilingual">
+          <div class="ar">ضعف الكلى أو الكبد يسبب تراكم الدواء في الجسم، مما يؤدي إلى السمية (Toxicity). يجب مراقبة المريض جيداً.</div>
+          <div class="en">Impaired kidney/liver causes drug accumulation, leading to toxicity. Careful monitoring is required.</div>
+        </div>
+      </div>
+
+      <div class="success-box">
+        <div class="label">💡 شرح مبسط</div>
+        <div class="ar">الجرعة بتتحدد حسب: العمر، الوزن، حالة المريض، وطريقة الإعطاء (الإبرة الوريدية أسرع حاجة). لو الكلى أو الكبد ضعيفين، الدواء هيتراكم في الجسم ويسمم المريض، فلازم نراقبه.</div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ ٣. تأثيرات الأدوية (١-٤) ═══════════════ -->
+    <section class="section" id="c3">
+      <h2><span>٣. تأثيرات الأدوية (الجزء الأول)</span><span class="en">Medication Effects (Part 1)</span></h2>
+
+      <div class="effect-grid">
+        <div class="effect-card">
+          <div class="effect-title">١. تأثير موضعي <span class="en">Local Effect</span></div>
+          <div class="bilingual">
+            <div class="ar">يؤثر على الأنسجة القريبة من مكان الإعطاء فقط. مثال: أقراص استحلاب الكحة تهدئ الحلق.</div>
+            <div class="en">Affects tissues at/near site of administration. E.g., cough drops soothe the throat.</div>
+          </div>
+        </div>
+        <div class="effect-card">
+          <div class="effect-title">٢. تأثير جهازي <span class="en">Systemic Effect</span></div>
+          <div class="bilingual">
+            <div class="ar">يمتص في الدم ويتوزع على الجسم كله. التأثير يحدث في أماكن بعيدة عن الإعطاء.</div>
+            <div class="en">Absorbed into bloodstream, distributed throughout body. Effect occurs distant from site.</div>
+          </div>
+        </div>
+        <div class="effect-card">
+          <div class="effect-title">٣. تأثير جانبي <span class="en">Side Effect</span></div>
+          <div class="bilingual">
+            <div class="ar">تأثير ثانوي معروف ومتوقع يحدث مع التأثير العلاجي. مثال: غثيان أو إسهال مع المضادات الحيوية.</div>
+            <div class="en">Known, predictable secondary effect. E.g., nausea/diarrhea with antibiotics.</div>
+          </div>
+        </div>
+        <div class="effect-card">
+          <div class="effect-title">٤. تأثير ضار/عكسي <span class="en">Adverse Effect</span></div>
+          <div class="bilingual">
+            <div class="ar">تأثير غير مقصود وضار يحدث عند الجرعات العلاجية. يشمل تفاعلات تحسسية (مثل طفح جلدي وهبوط ضغط مع البنسلين).</div>
+            <div class="en">Unintended, harmful effect at therapeutic doses. Includes allergic reactions (e.g., rash, hypotension with penicillin).</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="success-box">
+        <div class="label">💡 شرح مبسط</div>
+        <div class="ar">موضعي (بيشتغل في مكانه بس زي أقراص الزور)، جهازي (بيدخل الدم وبيلف الجسم زي حبوب الصداع)، جانبي (أعراض معروفة ومتوقعة زي الإسهال من المضاد الحيوي)، ضار (ضرر غير مقصود زي الحساسية من البنسلين).</div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ ٤. تأثيرات الأدوية (٥-٩) ═══════════════ -->
+    <section class="section" id="c4">
+      <h2><span>٤. تأثيرات الأدوية (الجزء الثاني)</span><span class="en">Medication Effects (Part 2)</span></h2>
+
+      <div class="effect-grid">
+        <div class="effect-card">
+          <div class="effect-title">٥. تأثير سام <span class="en">Toxic Effect</span></div>
+          <div class="bilingual">
+            <div class="ar">تأثيرات ضارة بسبب جرعة مفرطة أو تراكم الدواء. مثال: زيادة الديجوكسين تسبب سمية قلبية (بطء القلب، اضطراب النظم).</div>
+            <div class="en">Harmful effects due to overdose/accumulation. E.g., excessive digoxin causes cardiac toxicity (bradycardia, arrhythmia).</div>
+          </div>
+        </div>
+        <div class="effect-card">
+          <div class="effect-title">٦. تأثير تآزري <span class="en">Synergistic Effect</span></div>
+          <div class="bilingual">
+            <div class="ar">دواءان معاً يعطيان تأثيراً أكبر من مجموع تأثيراتهما الفردية. مثال: بعض تركيبات أدوية السرطان.</div>
+            <div class="en">Two drugs together produce greater effect than sum of individual effects. E.g., certain anticancer combinations.</div>
+          </div>
+        </div>
+        <div class="effect-card">
+          <div class="effect-title">٧. تأثير تضادي <span class="en">Antagonistic Effect</span></div>
+          <div class="bilingual">
+            <div class="ar">دواء يقلل أو يحجب تأثير دواء آخر. بعض الأدوية غير متوافقة في نفس محلول الوريد.</div>
+            <div class="en">One drug reduces/blocks another's effect. Some drugs are incompatible in the same IV solution.</div>
+          </div>
+        </div>
+        <div class="effect-card">
+          <div class="effect-title">٨. تأثير التحمل <span class="en">Tolerance Effect</span></div>
+          <div class="bilingual">
+            <div class="ar">الحاجة لجرعات أكبر تدريجياً للحصول على نفس التأثير. مثال: الاستخدام المطول للمورفين.</div>
+            <div class="en">Requiring progressively larger doses for same effect. E.g., prolonged morphine use.</div>
+          </div>
+        </div>
+        <div class="effect-card">
+          <div class="effect-title">٩. تأثير تراكمي <span class="en">Cumulative Effect</span></div>
+          <div class="bilingual">
+            <div class="ar">يتراكم الدواء لأن معدل إعطائه يتجاوز معدل التخلص منه (ضعف الكبد/الكلى أو الجرعات المفرطة). يؤدي للسمية.</div>
+            <div class="en">Drug accumulates because administration exceeds elimination (impaired liver/kidney or excessive dosing). Leads to toxicity.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="success-box">
+        <div class="label">💡 شرح مبسط</div>
+        <div class="ar">سام (جرعة زيادة تسبب تسمم زي الديجوكسين)، تآزري (1+1=3 زي أدوية السرطان)، تضادي (1+1=0 دواء يلغي التاني)، تحمل (الجسم اتعود على الدواء فمحتاج جرعة أكبر)، تراكمي (الدواء بيتجمع لأن الكلى أو الكبد ضعيفين).</div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ ٥. دور الممرض والأوامر ═══════════════ -->
+    <section class="section" id="c5">
+      <h2><span>٥. دور الممرض وأنواع الأوامر</span><span class="en">Nurse's Role &amp; Types of Orders</span></h2>
+
+      <div class="highlight-box">
+        <div class="label">📌 قاعدة ذهبية</div>
+        <div class="bilingual">
+          <div class="ar">مطلوب أمر طبيب مكتوب قبل أن تعطي الممرضة أي دواء.</div>
+          <div class="en">A written physician's order is required before any medication is administered.</div>
+        </div>
+      </div>
+
+      <h3>أنواع الأوامر <span class="en">Types of Medication Orders</span></h3>
+      <ul>
+        <li>
+          <div class="bilingual">
+            <div class="ar"><strong>أمر فوري (Stat):</strong> يُنفذ فوراً (مثل مورفين في الوريد فوراً).</div>
+            <div class="en"><strong>Stat order:</strong> Carried out immediately (e.g., morphine IV stat).</div>
+          </div>
+        </li>
+        <li>
+          <div class="bilingual">
+            <div class="ar"><strong>أمر لمرة واحدة (Single):</strong> يُعطى مرة واحدة في وقت محدد (مثل حبة مهدئة قبل النوم قبل الجراحة).</div>
+            <div class="en"><strong>Single order:</strong> Given once at a specified time (e.g., Seconal at bedtime before surgery).</div>
+          </div>
+        </li>
+        <li>
+          <div class="bilingual">
+            <div class="ar"><strong>أمر قائم/مستمر (Standing):</strong> يُطبق على مرضى الوحدة ويستمر حتى يُكتب أمر بإيقافه (مثل الفيتامينات اليومية).</div>
+            <div class="en"><strong>Standing order:</strong> Applies to unit patients until discontinued (e.g., daily vitamins).</div>
+          </div>
+        </li>
+        <li>
+          <div class="bilingual">
+            <div class="ar"><strong>أمر عند الحاجة (PRN):</strong> يُعطى عند الحاجة بناءً على حالة المريض (مثل مسكن للألم عند اللزوم).</div>
+            <div class="en"><strong>PRN order:</strong> Administered when needed based on patient's condition (e.g., analgesic for pain).</div>
+          </div>
+        </li>
+      </ul>
+
+      <h3>تحضير المريض <span class="en">Patient Preparation</span></h3>
+      <div class="bilingual">
+        <div class="ar">فحص العلامات الحيوية (المورفين يثبط التنفس، وأدوية الضغط تنزله). مراقبة علامات الحساسية (طفح جلدي، غثيان).</div>
+        <div class="en">Check vital signs (morphine causes respiratory depression, antihypertensives lower BP). Observe for allergic reactions (rash, nausea).</div>
+      </div>
+
+      <div class="success-box">
+        <div class="label">💡 شرح مبسط</div>
+        <div class="ar">مفيش دوا من غير أمر دكتور. الأوامر: Stat (فوراً)، Single (مرة واحدة)، Standing (يومي مستمر)، PRN (لما يحتاجه). وقبل الإعطاء اتأكد من النبض والضغط والتنفس.</div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ ٦. الحقوق الـ ١٢ ═══════════════ -->
+    <section class="section" id="c6">
+      <h2><span>٦. الحقوق الـ ١٢ لإعطاء الدواء</span><span class="en">The 12 Rights &amp; Drug Knowledge</span></h2>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>#</th><th>الحق (Right)</th><th>#</th><th>الحق (Right)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td class="ar-cell">المريض الصحيح (Right patient)</td><td>7</td><td class="ar-cell">السبب الصحيح (Right reason)</td></tr>
+            <tr><td>2</td><td class="ar-cell">الدواء الصحيح (Right drug)</td><td>8</td><td class="ar-cell">التاريخ والتقييم (Right history & Assessment)</td></tr>
+            <tr><td>3</td><td class="ar-cell">الجرعة الصحيحة (Right dose)</td><td>9</td><td class="ar-cell">التعليم الصحيح (Right education)</td></tr>
+            <tr><td>4</td><td class="ar-cell">الطريق الصحيح (Right route)</td><td>10</td><td class="ar-cell">التقييم الصحيح (Right evaluation)</td></tr>
+            <tr><td>5</td><td class="ar-cell">الوقت الصحيح (Right time)</td><td>11</td><td class="ar-cell">حق الرفض (Right to refuse)</td></tr>
+            <tr><td>6</td><td class="ar-cell">التوثيق الصحيح (Right documentation)</td><td>12</td><td class="ar-cell">الاستجابة الصحيحة (Right response)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="highlight-box">
+        <div class="label">🧠 معرفة الدواء (Drug Knowledge)</div>
+        <div class="bilingual">
+          <div class="ar">يجب أن تعرف الممرضة أشكال الدواء، الجرعة الموصوفة والنطاق الآمن، طريق الإعطاء، التأثيرات المتوقعة، الآثار الجانبية، وعلامات الجرعة الزائدة/السمية.</div>
+          <div class="en">Nurse must know forms, prescribed dose, safe range, route, expected effects, side effects, and signs of overdose/toxicity.</div>
+        </div>
+      </div>
+
+      <div class="success-box">
+        <div class="label">💡 شرح مبسط</div>
+        <div class="ar">دي "قوانين السلامة". اتأكد من المريض، الدوا، الجرعة، الطريق، الوقت، وسجل ده. ولو المريض رفض ياخده، منعطيهوش بالإجبار (Right to refuse).</div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ ٧. الملصقات والتحضير والقياس ═══════════════ -->
+    <section class="section" id="c7">
+      <h2><span>٧. الملصقات، التحضير والقياس</span><span class="en">Labeling, Preparing &amp; Measuring</span></h2>
+
+      <h3>أولاً: الملصقات <span class="en">Labeling</span></h3>
+      <ul>
+        <li>
+          <div class="bilingual">
+            <div class="ar">اقرأ الملصق <strong>3 مرات</strong>: قبل إزالة العبوة، قبل الصب، وقبل إرجاعها.</div>
+            <div class="en">Read label <strong>3 times</strong>: before removing container, before pouring, before returning it.</div>
+          </div>
+        </li>
+        <li>
+          <div class="bilingual">
+            <div class="ar">اسكب الدواء من الجانب المقابل للملصق (لعدم مسح الكتابة).</div>
+            <div class="en">Pour from the side opposite the label (to prevent smudging).</div>
+          </div>
+        </li>
+        <li>
+          <div class="bilingual">
+            <div class="ar">لا تستخدم زجاجات غير مسماة. الصيدلي فقط من يغير الملصقات.</div>
+            <div class="en">Never use unlabeled bottles. Only pharmacist changes labels.</div>
+          </div>
+        </li>
+      </ul>
+
+      <h3>ثانياً: التحضير <span class="en">Preparing</span></h3>
+      <ul>
+        <li>
+          <div class="bilingual">
+            <div class="ar">اغسل يديك، تأكد من نظافة الأدوات. لا تلمس الدواء بيديك.</div>
+            <div class="en">Wash hands, ensure clean equipment. Do not touch medicine with hands.</div>
+          </div>
+        </li>
+        <li>
+          <div class="bilingual">
+            <div class="ar">لا تعيد الدواء الفائض أو المرفوض للمخزن. لا تصب من زجاجة لأخرى.</div>
+            <div class="en">Do not return excess/refused meds to stock. Do not pour from one bottle to another.</div>
+          </div>
+        </li>
+        <li>
+          <div class="bilingual">
+            <div class="ar">لا تستخدم دواء تغير لونه أو رائحته. لا تترك الخزانة مفتوحة أبداً.</div>
+            <div class="en">Do not use meds with changed color/odor. Never leave cabinet unlocked.</div>
+          </div>
+        </li>
+      </ul>
+
+      <h3>ثالثاً: القياس <span class="en">Measuring</span></h3>
+      <ul>
+        <li>
+          <div class="bilingual">
+            <div class="ar">استخدم النظام المتري (<strong>1 ml = 1 cc</strong>). القياسات المنزلية (الملاعق) غير دقيقة.</div>
+            <div class="en">Use metric system (<strong>1 ml = 1 cc</strong>). Household measurements (spoons) are inaccurate.</div>
+          </div>
+        </li>
+        <li>
+          <div class="bilingual">
+            <div class="ar">استخدم كوب معايرة جاف. امسكه في مستوى العين. لا تتحدث مع أحد أثناء التحضير.</div>
+            <div class="en">Use a dry calibrated measure. Hold at eye level. Do not converse while preparing.</div>
+          </div>
+        </li>
+      </ul>
+
+      <div class="success-box">
+        <div class="label">💡 شرح مبسط</div>
+        <div class="ar">قاعدة الـ 3 مرات: اقرأ اسم الدوا 3 مرات عشان متغلطش. استخدم كوب معايرة على مستوى عينك (مش ملاعق المطبخ). اغسل يديك ومتلمسش الدوا بيدك، ولو لونه اتغير ارميه فوراً.</div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ ٨. الإعطاء والتسجيل والتخزين ═══════════════ -->
+    <section class="section" id="c8">
+      <h2><span>٨. الإعطاء، التسجيل والتخزين</span><span class="en">Giving, Recording &amp; Storage</span></h2>
+
+      <h3>الإعطاء (Giving)</h3>
+      <ul>
+        <li>
+          <div class="bilingual">
+            <div class="ar">أعطِ الدواء في وقته. تعرف على المريض بالاسم. أعطِ فقط ما قمت بتحضيره.</div>
+            <div class="en">Give at ordered time. Identify patient by name. Administer only what you prepared.</div>
+          </div>
+        </li>
+        <li>
+          <div class="bilingual">
+            <div class="ar">لا تسمح لمريض بنقل دواء لآخر. لا تخلط دوائين إلا إذا طُلب.</div>
+            <div class="en">Do not let one patient carry meds to another. Never mix two drugs unless ordered.</div>
+          </div>
+        </li>
+        <li>
+          <div class="bilingual">
+            <div class="ar">في غرفة العمليات، تُلغى كل أوامر الأدوية السابقة.</div>
+            <div class="en">In the OR, all previous medication orders are discontinued.</div>
+          </div>
+        </li>
+      </ul>
+
+      <h3>التسجيل (Recording)</h3>
+      <ul>
+        <li>
+          <div class="bilingual">
+            <div class="ar">سجل إذا رفض المريض، أو تعذر استخدام الطريق المحدد.</div>
+            <div class="en">Record if patient refuses, or if prescribed route cannot be used.</div>
+          </div>
+        </li>
+        <li>
+          <div class="bilingual">
+            <div class="ar"><strong>سجل فوراً بعد الإعطاء (لا تسجل قبل الإعطاء أبداً!).</strong></div>
+            <div class="en"><strong>Record immediately after administration (never before!).</strong></div>
+          </div>
+        </li>
+        <li>
+          <div class="bilingual">
+            <div class="ar">سجل الوقت، النوع، والجرعة. سجل فقط الأدوية التي قمت بإعطائها.</div>
+            <div class="en">Record time, kind, and dose. Only record what you administered.</div>
+          </div>
+        </li>
+      </ul>
+
+      <h3>التخزين (Storage)</h3>
+      <ul>
+        <li>
+          <div class="bilingual">
+            <div class="ar">كل وحدة لها مكان مخصص. وفر أماكن للأدوية المبردة (2-8 درجات) وبعيدة عن الشمس.</div>
+            <div class="en">Each unit has designated area. Provide spaces for refrigerated meds (2-8°C) away from sunlight.</div>
+          </div>
+        </li>
+        <li>
+          <div class="bilingual">
+            <div class="ar"><strong>المواد المخدرة (Narcotics):</strong> تُحفظ في خزانة بقفل مزدوج (Double-locked)، والمفتاح مع ممرضة مخصصة.</div>
+            <div class="en"><strong>Narcotics:</strong> Kept in a double-locked cabinet; key with a designated nurse.</div>
+          </div>
+        </li>
+      </ul>
+
+      <div class="success-box">
+        <div class="label">💡 شرح مبسط</div>
+        <div class="ar">ممنوع مريض يوصل دوا لمريض تاني. ممنوع تخلط أدوية. الأهم: ممنوع تكتب في الملف إنك أديت الدواء قبل ما تديه فعلاً! والأدوية المخدرة تتقفل بقفلين.</div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ ٩. طرق الإعطاء ═══════════════ -->
+    <section class="section" id="c9">
+      <h2><span>٩. طرق إعطاء الأدوية</span><span class="en">Routes of Administration</span></h2>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الطريق (Route)</th>
+              <th>الوصف (Description)</th>
+              <th>أمثلة / تفاصيل</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="ar-cell"><strong>الفموي (Oral)</strong></td>
+              <td class="ar-cell">الأسهل والأكثر استخداماً، يُبلع مع السوائل.</td>
+              <td class="ar-cell">حبوب، كبسولات، سوائل.</td>
+            </tr>
+            <tr>
+              <td class="ar-cell"><strong>الحقن (Parenteral)</strong></td>
+              <td class="ar-cell">حقن الدواء في الأنسجة.</td>
+              <td class="ar-cell">ID (داخل الأدمة)، SC (تحت الجلد)، IM (في العضل)، IV (في الوريد).</td>
+            </tr>
+            <tr>
+              <td class="ar-cell"><strong>التقطير (Instillation)</strong></td>
+              <td class="ar-cell">سائل قطرة قطرة في تجويف الجسم.</td>
+              <td class="ar-cell">العين، الأنف، الأذن، الحلق.</td>
+            </tr>
+            <tr>
+              <td class="ar-cell"><strong>الموضعي (Topical)</strong></td>
+              <td class="ar-cell">على الجلد والأغشية المخاطية.</td>
+              <td class="ar-cell">مراهم، كريمات، لصقات (تأثير موضعي أو جهازي).</td>
+            </tr>
+            <tr>
+              <td class="ar-cell"><strong>الاستنشاق (Inhalation)</strong></td>
+              <td class="ar-cell">عبر الجهاز التنفسي.</td>
+              <td class="ar-cell">بخاخات الربو، أنابيب الرغامي.</td>
+            </tr>
+            <tr>
+              <td class="ar-cell"><strong>المستقيمي والمهبلي</strong></td>
+              <td class="ar-cell">عبر المستقيم أو المهبل.</td>
+              <td class="ar-cell">تحاميل (Suppositories).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="success-box">
+        <div class="label">💡 شرح مبسط</div>
+        <div class="ar">طرق دخول الدوا: حبوب (الفم)، حقن (4 أنواع: تحت الجلد زي الأنسولين، عضل، وريد، وداخل الأدمة لاختبار الحساسية)، قطرات (عين وأنف)، مراهم (جلد)، بخاخات (رئة)، وتحاميل (شرج أو مهبل).</div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ ١٠. تفاصيل الأدوية الفموية ═══════════════ -->
+    <section class="section" id="c10">
+      <h2><span>١٠. تفاصيل الأدوية الفموية</span><span class="en">Oral Drugs (In-depth)</span></h2>
+
+      <div class="two-col">
+        <div>
+          <div class="success-box">
+            <div class="label">✅ المزايا (Advantages)</div>
+            <div class="bilingual">
+              <div class="ar">أبسط طريقة، تنتج تأثيرات موضعية أو جهازية.</div>
+              <div class="en">Simplest method, produces local or systemic effects.</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="warn-box">
+            <div class="label">⚠️ العيوب (Disadvantages)</div>
+            <div class="bilingual">
+              <div class="ar">غثيان/قيء (تهيج المعدة)، تدمير الدواء بالعصارات الهضمية، امتصاص غير كافٍ، تغير لون الأسنان.</div>
+              <div class="en">Nausea/vomiting (gastric irritation), destroyed by digestive juices, inadequate absorption, teeth discoloration.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3>موانع الاستعمال <span class="en">Contraindications</span></h3>
+      <ul>
+        <li><div class="bilingual"><div class="ar">اضطرابات معوية تضعف البلع/الامتصاص.</div><div class="en">GI disorders impairing swallowing/absorption.</div></div></li>
+        <li><div class="bilingual"><div class="ar">عدم القدرة على البلع (اضطرابات عصبية عضلية).</div><div class="en">Inability to swallow (neuromuscular disorders).</div></div></li>
+        <li><div class="bilingual"><div class="ar">تضيق أو انسداد المريء.</div><div class="en">Esophageal stricture or obstruction.</div></div></li>
+        <li><div class="bilingual"><div class="ar">آفات فموية شديدة أو جراحة فموية.</div><div class="en">Severe oral lesions or oral surgery.</div></div></li>
+        <li><div class="bilingual"><div class="ar">ضعف الوعي (لا يمكنه حماية مجرى الهواء).</div><div class="en">Impaired consciousness (cannot protect airway).</div></div></li>
+      </ul>
+
+      <h3>طريقة الإعطاء <span class="en">How to Give</span></h3>
+      
+      <h4>الأقراص والكبسولات (Tablets/Capsules)</h4>
+      <ul>
+        <li><div class="bilingual"><div class="ar">لا تلمسها بيديك (ضعها في الكوب مباشرة).</div><div class="en">Do not touch with bare hands (place in cup).</div></div></li>
+        <li><div class="bilingual"><div class="ar">تحقق إذا كان يمكن سحقها (ممنوع سحق المغلفة معوياً أو ممتدة المفعول).</div><div class="en">Check if it can be crushed (never crush enteric-coated or extended-release).</div></div></li>
+        <li><div class="bilingual"><div class="ar">إذا كان مسموحاً، اسحقها وامزجها مع سائل أو طعام لين.</div><div class="en">If suitable, crush and mix with fluid or soft food.</div></div></li>
+      </ul>
+
+      <h4>السوائل (Liquids)</h4>
+      <ul>
+        <li><div class="bilingual"><div class="ar">ضع الغطاء مقلوباً على سطح نظيف (لتجنب التلوث).</div><div class="en">Place cap upside down on a clean surface.</div></div></li>
+        <li><div class="bilingual"><div class="ar">امسك الزجاجة والملصق لأعلى، واسكب على مستوى العين للجرعة الموصوفة.</div><div class="en">Hold bottle with label facing up, pour at eye level to prescribed dose.</div></div></li>
+      </ul>
+
+      <div class="success-box">
+        <div class="label">💡 شرح مبسط</div>
+        <div class="ar">الدواء الفموي سهل بس له عيوب (مغص، تغير لون الأسنان). ممنوع ندي حبوب لمريض في غيبوبة أو مش قادر يبلع. لو المريض مش قادر يبلع، ممكن نطحن الحبة بشرط تكون مش مغلفة معوياً أو ممتدة المفعول (عشان المادة الفعالة متطلعش مرة واحدة وتسمم المريض). ولما تصب السائل، خلي اللافتة في الناحية بتاعتك.</div>
+      </div>
+    </section>
+
+    <!-- ====== التذييل ====== -->
+    <footer style="text-align: center; padding: 2rem 0 1rem; color: #5a5a5a; font-size: 0.85rem; border-top: 1px solid rgba(212, 175, 55, 0.1); margin-top: 1.5rem;">
+      <p>محاضرة إعطاء الأدوية — <span style="color: #d4af37;">Administering Medications</span></p>
+      <p style="margin-top: 0.3rem;">ملخص شامل للمراجعة قبل الاختبار — ثنائي اللغة</p>
+    </footer>
+
+  </div>
+</body>
+</html>
