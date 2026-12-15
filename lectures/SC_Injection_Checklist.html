@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>SC Injection Checklist | Amr Gohar</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--line:#263650;--text:#edf3ff;--muted:#9aabc4;--accent:#38bdf8;--accent2:#818cf8;--good:#34d399;--warn:#fbbf24;--red:#fb7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#1b3150 0,transparent 35%),radial-gradient(circle at 90% 20%,#25204c 0,transparent 30%),var(--bg);color:var(--text);font-family:'Cairo',sans-serif;min-height:100vh}
+header{padding:28px 18px 18px;max-width:1100px;margin:auto}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#07111f;font:900 19px Inter}.eyebrow{color:var(--accent);font-size:12px;letter-spacing:1.5px;font-family:Inter}.brand h1{font-size:clamp(23px,4vw,34px);margin:1px 0;font-weight:900}.sub{color:var(--muted);margin:8px 0 0;font-size:14px}
+main{max-width:1100px;margin:auto;padding:0 18px 45px}.hero{background:linear-gradient(130deg,#14253d,#171e38);border:1px solid var(--line);border-radius:22px;padding:22px;margin:12px 0 18px;position:relative;overflow:hidden}.hero:after{content:'SC';position:absolute;left:22px;top:-22px;font:900 100px Inter;color:#ffffff08}.hero h2{margin:0 0 8px;font-size:23px}.hero p{margin:0;color:var(--muted);max-width:720px}.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}.pill{border:1px solid #344762;background:#0d1829;border-radius:999px;padding:6px 12px;font-size:12px;color:#cbd8ed}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tab,.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 15px;border-radius:12px;font:700 14px Cairo;cursor:pointer;transition:.2s}.tab.active,.btn.primary{background:linear-gradient(120deg,#0ea5e9,#6366f1);border-color:transparent;color:white}.tab:hover,.btn:hover{transform:translateY(-1px);border-color:var(--accent)}
+.layout{display:grid;grid-template-columns:310px 1fr;gap:16px}.card{background:rgba(18,29,48,.94);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 14px 40px #0002}.side h3,.content h3{margin:0 0 13px;font-size:17px}.progress{height:8px;background:#263650;border-radius:20px;overflow:hidden;margin:10px 0 5px}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0;transition:.3s}.small{font-size:12px;color:var(--muted)}
+.step-list{display:flex;flex-direction:column;gap:6px;max-height:590px;overflow:auto;padding-left:2px}.step-item{width:100%;display:flex;align-items:center;gap:10px;text-align:right;background:transparent;color:var(--muted);border:1px solid transparent;border-radius:10px;padding:9px;cursor:pointer;font:600 13px Cairo}.step-item b{width:27px;height:27px;border-radius:9px;background:#263650;display:grid;place-items:center;font:700 12px Inter;flex-shrink:0}.step-item.active{background:#17334a;border-color:#2876a0;color:white}.step-item.done b{background:#065f46;color:#a7f3d0}
+.content{min-height:450px}.step-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.number{font:800 12px Inter;color:var(--accent);letter-spacing:1px}.english{font:700 20px Inter;direction:ltr;text-align:left;line-height:1.5;margin:17px 0 10px}.arabic{font-size:17px;line-height:1.9;margin:8px 0;color:#e2eaf8}.note{border-right:3px solid var(--accent);background:#0d1a2b;padding:12px 14px;border-radius:10px;color:#c8d7eb;line-height:1.8;margin:14px 0}.substeps{display:grid;gap:9px;margin-top:12px}.substep{background:#0e1a2b;border:1px solid #263650;border-radius:12px;padding:12px}.substep strong{color:var(--accent);font:700 13px Inter;direction:ltr;display:block;text-align:left}.substep p{margin:5px 0 0;color:#d4dfef;line-height:1.8}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.checkrow{display:flex;align-items:flex-start;gap:10px;background:#0d1a2b;padding:12px;border-radius:12px;margin:8px 0;color:#dce7f6}.checkrow input{accent-color:#38bdf8;margin-top:7px;width:17px;height:17px}
+.quizbox{background:#0d1a2b;border:1px solid var(--line);padding:16px;border-radius:14px;margin-top:12px}.quizbox textarea{width:100%;min-height:100px;background:#101e32;border:1px solid #344762;border-radius:10px;color:white;padding:12px;font:15px Cairo;resize:vertical}.feedback{margin-top:10px;color:var(--good);min-height:24px}
+.full-list{display:grid;gap:10px}.full-item{padding:13px;border:1px solid var(--line);border-radius:13px;background:#0e1a2b}.full-item .en{font:600 14px Inter;direction:ltr;text-align:left;color:#bdeaff}.full-item p{margin:6px 0 0;color:#cbd7e8;line-height:1.8}.tag{font-size:11px;color:var(--accent);font-weight:800}
+footer{text-align:center;color:#71839e;font-size:12px;padding:25px 10px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.step-list{max-height:260px;display:grid;grid-template-columns:1fr 1fr}.english{font-size:18px}.hero{padding:18px}}
+@media(max-width:430px){.step-list{grid-template-columns:1fr}.card{padding:14px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">AG</div><div><div class="eyebrow">AMR GOHAR · ADULT NURSING I</div><h1>SC Injection Checklist</h1></div></div>
+ <p class="sub">مراجعة وتدريب عملي على حقن تحت الجلد — حسب ورقة الـ Midterm المرفقة</p>
+</header>
+<main>
+ <section class="hero">
+  <h2>Subcutaneous (SC) Injection</h2>
+  <p>ذاكر الـ 24 بند بالترتيب، افهم كل خطوة بالمصري، ودرّب نفسك كأنك في امتحان العملي. المحتوى الإنجليزي محافظ على صياغة الشيك ليست قدر الإمكان.</p>
+  <div class="stats"><span class="pill">24 Checklist items</span><span class="pill">Total Score: 20</span><span class="pill">Adult Nursing I · First Semester</span><span class="pill">2026/2027</span></div>
+ </section>
+ <nav class="tabs">
+  <button class="tab active" data-view="study">المذاكرة خطوة بخطوة</button>
+  <button class="tab" data-view="all">كل الخطوات</button>
+  <button class="tab" data-view="quiz">اختبر نفسك</button>
+  <button class="tab" data-view="progress">تقدمي</button>
+ </nav>
+ <section id="studyView" class="layout">
+  <aside class="card side">
+   <h3>قائمة الخطوات</h3><div class="small" id="progressText">0 من 24 مكتمل</div><div class="progress"><span id="progressBar"></span></div>
+   <div class="step-list" id="stepList"></div>
+  </aside>
+  <article class="card content" id="stepContent"></article>
+ </section>
+ <section id="allView" class="card" hidden><h3>الـ SC Checklist كاملة بالترتيب</h3><div class="full-list" id="allList"></div></section>
+ <section id="quizView" class="card" hidden>
+  <h3>Oral Exam — امتحان شفوي</h3><p class="small">جاوب بصوتك أو اكتب إجابتك. راجع النموذج بعد ما تحاول تفتكر.</p>
+  <div class="quizbox"><div class="tag" id="quizCount">QUESTION 1 / 24</div><h2 id="quizQuestion"></h2><textarea id="quizAnswer" placeholder="اكتب إجابتك هنا..."></textarea><div class="actions"><button class="btn primary" id="showAnswer">إظهار الإجابة النموذجية</button><button class="btn" id="nextQuiz">السؤال التالي</button></div><div class="feedback" id="quizFeedback"></div></div>
+ </section>
+ <section id="progressView" class="card" hidden><h3>تقدم المذاكرة</h3><p id="progressSummary">لم تبدأ تسجيل أي خطوة بعد.</p><div class="actions"><button class="btn primary" id="resetProgress">إعادة ضبط التقدم</button></div></section>
+</main>
+<footer>Made for study practice · Amr Gohar</footer>
+<script>
+const steps=[
+{en:"Perform hand hygiene.",ar:"اغسل إيديك كويس قبل بداية الإجراء.",detail:"نظافة اليدين قبل التعامل مع الأدوات أو المريض."},
+{en:"Check the 5 rights of medication administration using the medication card.",ar:"راجع الخمس حقوق باستخدام كارت الدواء: المريض الصحيح، الدواء الصحيح، الجرعة الصحيحة، الطريق الصحيح، والوقت الصحيح.",detail:"Right patient · Right drug · Right dose · Right route · Right time."},
+{en:"Prepare equipment.",ar:"جهّز كل الأدوات المطلوبة قبل ما تبدأ."},
+{en:"Check the expiration date and ensure complete closure.",ar:"اتأكد من تاريخ الصلاحية وإن غلاف السرنجة مقفول وسليم."},
+{en:"Open the syringe cover and tighten the needle into the syringe. Check the efficiency of the syringe.",ar:"افتح غلاف السرنجة، وثبّت الإبرة كويس في السرنجة، واتأكد إن السرنجة سليمة وبتشتغل بكفاءة."},
+{en:"Prepare the injection.",ar:"حضّر الدواء من الأمبولة بالترتيب التالي:",sub:[
+["a) Check the label of the ampoule (name, expiration date, dose, color).","افحص بيانات الأمبولة: اسم الدواء، تاريخ الصلاحية، الجرعة، ولون الدواء."],
+["b) Tap the top of the ampoule, wrap the neck with a sponge, and break it off away from you.","اخبط خبطات خفيفة على قمة الأمبولة عشان السائل ينزل، لفّ الرقبة بإسفنجة، واكسرها بعيد عن جسمك."],
+["c) Take the needle cap off the needle and place the cap on the tray; hold the ampoule in your non-dominant hand.","شيل غطاء الإبرة وحطه على الصينية، وامسك الأمبولة بإيدك غير المسيطرة."],
+["d) Insert the needle into the ampoule without touching the rims and aspirate with the bevel under the level of the medication.","دخل الإبرة من غير ما تلمس حواف الأمبولة، وخلي فتحة الإبرة (bevel) تحت مستوى الدواء واسحب الدواء."],
+["e) Recap the needle carefully by holding the barrel.","غطّي الإبرة بحذر مع الإمساك بجسم السرنجة (barrel)، واتبع طريقة إعادة الغطاء الآمنة المعتمدة في المعمل."],
+["f) Point the needle vertically and pull back the plunger without touching to expel air bubbles from the syringe.","وجّه الإبرة لأعلى بشكل رأسي، وتعامل مع فقاعات الهواء طبقًا لتعليمات المعمل. ملاحظة: صياغة الورقة هنا تقول pull back the plunger؛ اسأل المدرس عن التطبيق العملي المقصود ولا تغيّر نص الشيك ليست من نفسك."],
+["g) Carry a medication tray with a paper bag containing a syringe with medication, dry cotton, an alcohol swab & a clean glove.","خد صينية الدواء ومعاها كيس ورقي يحتوي على سرنجة الدواء، وقطن جاف، ومسحة كحول، وجوانتي نظيف."]
+]},
+{en:"Prepare the environment.",ar:"جهّز البيئة المحيطة والمكان بحيث يكون مناسب وآمن للإجراء."},
+{en:"Introduce yourself and confirm the patient's identity; explain the procedure.",ar:"عرّف نفسك، اتأكد من هوية المريض، واشرح له الإجراء."},
+{en:"Position the patient so the injection site is accessible and the patient can relax.",ar:"خلّي وضع المريض مناسب، ومكان الحقن واضح وسهل الوصول، والمريض مسترخي."},
+{en:"Put on disposable gloves.",ar:"البس جوانتي نظيف للاستعمال مرة واحدة."},
+{en:"Select and locate an appropriate site (outer aspect of the upper arms, abdomen, anterior aspects of the thighs around the umbilicus, and scapular area on the upper back).",ar:"اختار وحدد مكان مناسب للحقن حسب الورقة: الجزء الخارجي من أعلى الذراع، البطن، الجزء الأمامي من الفخذين مع مراعاة المنطقة حول السرة، أو منطقة لوح الكتف أعلى الظهر."},
+{en:"Assess the injection site for being inflamed, irritated, bruised, or containing scar tissue. Ensure site rotation periodically.",ar:"افحص مكان الحقن: مفيش التهاب أو تهيّج أو كدمة أو نسيج ندبي، وراعِ تغيير مكان الحقن بالتبادل دوريًا."},
+{en:"Clean the injection site with an alcohol swab.",ar:"نضّف مكان الحقن بمسحة كحول."},
+{en:"Remove the needle cap with the non-dominant hand, pinch or pull the skin at the injection site.",ar:"شيل غطاء الإبرة بالإيد غير المسيطرة، واقرص أو اسحب الجلد في مكان الحقن حسب الطريقة المطلوبة."},
+{en:"Holding the syringe between the thumb and index finger of the dominant hand like a pencil, insert the needle in the base of the skinfold at an angle of 90 degrees, press the plunger slowly, and inject the medication.",ar:"امسك السرنجة بين الإبهام والسبابة في إيدك المسيطرة كأنك ماسك قلم. أدخل الإبرة عند قاعدة ثنية الجلد بزاوية 90 درجة، واضغط المكبس ببطء لحقن الدواء."},
+{en:"Remove the needle smoothly and press the injection site with a dry cotton sponge.",ar:"اسحب الإبرة بسلاسة واضغط على مكان الحقن بقطنة جافة."},
+{en:"Thank the patient and ensure patient comfort.",ar:"اشكر المريض واتأكد إنه مرتاح."},
+{en:"Discard the needle immediately into a sharps container.",ar:"تخلّص من الإبرة فورًا في صندوق الأدوات الحادة (Sharps container)."},
+{en:"Discard disposable items in biological hazard containers.",ar:"تخلّص من الأدوات المستعملة ذات الاستخدام الواحد في حاويات النفايات البيولوجية المخصصة."},
+{en:"Remove gloves properly.",ar:"اخلع الجوانتي بالطريقة الصحيحة من غير ما تلوث إيدك."},
+{en:"Perform hand hygiene.",ar:"اغسل أو عقّم إيديك بعد الانتهاء."},
+{en:"Document the procedure in the patient's chart (medication name, dose, route, and location of injection).",ar:"وثّق الإجراء في ملف المريض: اسم الدواء، الجرعة، طريقة الإعطاء، ومكان الحقن."},
+{en:"Follow aseptic technique throughout the procedure.",ar:"حافظ على أسلوب العمل المعقم (Aseptic technique) طول الإجراء كله."},
+{en:"Medication knowledge.",ar:"راجع معلومات الدواء الأربعة المطلوبة في الورقة:",sub:[
+["a) Action of Medication","تأثير الدواء أو آلية عمله."],
+["b) Nursing role","دور التمريض."],
+["c) Language","اللغة."],
+["d) Time of Procedure","وقت الإجراء."]
+]}
+];
+let current=0,completed=new Set(),quizIndex=0;
+const $=id=>document.getElementById(id);
+function renderList(){$('stepList').innerHTML=steps.map((s,i)=>`<button class="step-item ${i===current?'active':''} ${completed.has(i)?'done':''}" data-i="${i}"><b>${completed.has(i)?'✓':i+1}</b><span>${s.en.replace(/[.].*/,'').slice(0,42)}</span></button>`).join('');document.querySelectorAll('.step-item').forEach(b=>b.onclick=()=>{current=+b.dataset.i;renderStep()})}
+function updateProgress(){let n=completed.size;$('progressText').textContent=`${n} من 24 مكتمل`;$('progressBar').style.width=(n/24*100)+'%';$('progressSummary').textContent=`أنجزت ${n} من 24 خطوة (${Math.round(n/24*100)}%). ${n===24?'ممتاز! خلصت تسجيل كل الخطوات.':'كمّل خطوة خطوة لحد ما تثبت الشيك ليست كلها.'}`}
+function renderStep(){const s=steps[current];renderList();updateProgress();$('stepContent').innerHTML=`<div class="step-head"><span class="number">CHECKLIST ITEM ${current+1} / 24</span><span class="pill">${completed.has(current)?'تمت المراجعة':'قيد المراجعة'}</span></div><div class="english">${s.en}</div><div class="arabic">${s.ar}</div>${s.detail?`<div class="note">${s.detail}</div>`:''}${s.sub?`<div class="substeps">${s.sub.map(x=>`<div class="substep"><strong>${x[0]}</strong><p>${x[1]}</p></div>`).join('')}</div>`:''}<div class="actions"><button class="btn" id="prev" ${current===0?'disabled':''}>السابق</button><button class="btn primary" id="done">${completed.has(current)?'إلغاء علامة تمت':'علّم الخطوة تمت'}</button><button class="btn" id="next" ${current===23?'disabled':''}>التالي</button></div>`;$('prev').onclick=()=>{current--;renderStep()};$('next').onclick=()=>{current++;renderStep()};$('done').onclick=()=>{completed.has(current)?completed.delete(current):completed.add(current);renderStep()}}
+function renderAll(){$('allList').innerHTML=steps.map((s,i)=>`<div class="full-item"><div class="tag">STEP ${i+1}</div><div class="en">${s.en}</div><p>${s.ar}</p>${s.sub?`<div class="substeps">${s.sub.map(x=>`<div class="substep"><strong>${x[0]}</strong><p>${x[1]}</p></div>`).join('')}</div>`:''}</div>`).join('')}
+function renderQuiz(){const s=steps[quizIndex];$('quizCount').textContent=`QUESTION ${quizIndex+1} / 24`;$('quizQuestion').textContent=`اشرح الخطوة رقم ${quizIndex+1}: ${s.en}`;$('quizAnswer').value='';$('quizFeedback').textContent='';}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===t));['study','all','quiz','progress'].forEach(v=>$(v+'View').hidden=t.dataset.view!==v);if(t.dataset.view==='all')renderAll();if(t.dataset.view==='progress')updateProgress();if(t.dataset.view==='quiz')renderQuiz()});
+$('showAnswer').onclick=()=>{$('quizFeedback').textContent=steps[quizIndex].ar};
+$('nextQuiz').onclick=()=>{quizIndex=(quizIndex+1)%24;renderQuiz()};
+$('resetProgress').onclick=()=>{if(confirm('متأكد إنك عايز تمسح تقدم المذاكرة؟')){completed.clear();renderStep()}};
+renderStep();
+</script>
+</body></html>
